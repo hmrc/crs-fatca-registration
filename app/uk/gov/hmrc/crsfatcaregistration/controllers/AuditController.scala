@@ -47,7 +47,7 @@ class AuditController @Inject() (
           .validate[CreateRegistration]
           .fold(
             invalid = errors => {
-              logger.warn(
+              logger.error(
                 s"Unable to validate CreateRegistration audit request: $errors"
               )
 
@@ -70,7 +70,7 @@ class AuditController @Inject() (
           .validate[UpdateContactDetails]
           .fold(
             invalid = errors => {
-              logger.warn(
+              logger.error(
                 s"Unable to validate UpdateContactDetails audit request: $errors"
               )
 
