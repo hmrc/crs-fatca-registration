@@ -103,7 +103,7 @@ class SubscriptionController @Inject() (
           UnprocessableEntity(httpResponse.body)
         }
       case _ =>
-        logger.warn(s"Unexpected error from ETMP. ${httpResponse.status} response status")
+        logger.error(s"Unexpected error from ETMP. ${httpResponse.status} response status")
         InternalServerError(httpResponse.body)
     }
   }
@@ -112,11 +112,11 @@ class SubscriptionController @Inject() (
     val error = Try(Json.parse(body).validate[ErrorDetails])
     error match {
       case Success(JsSuccess(value, _)) =>
-        logger.warn(
+        logger.error(
           s"Error with submission: ${value.errorDetail.sourceFaultDetail.map(_.detail.mkString)}"
         )
       case _ =>
-        logger.warn("Error with submission but return is not a valid json")
+        logger.error("Error with submission but return is not a valid json")
     }
   }
 
