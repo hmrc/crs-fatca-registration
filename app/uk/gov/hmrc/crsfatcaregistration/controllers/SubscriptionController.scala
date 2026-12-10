@@ -41,7 +41,7 @@ class SubscriptionController @Inject() (
 
   private val logger: Logger = Logger(this.getClass)
 
-  def readSubscription: Action[JsValue] = authenticator.authenticateAll(parse.json).async {
+  def readSubscription: Action[JsValue] = Action(parse.json).async {
     implicit request =>
       val subscriptionReadResult: JsResult[DisplaySubscriptionRequest] =
         request.body.validate[DisplaySubscriptionRequest]
