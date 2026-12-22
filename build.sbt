@@ -23,7 +23,6 @@ lazy val microservice = Project("crs-fatca-registration", file("."))
     scalacOptions ~= (_.distinct),
   )
   .settings(inConfig(Test)(testSettings): _*)
-  .settings(resolvers += Resolver.jcenterRepo)
   .settings(CodeCoverageSettings.settings: _*)
 
 lazy val testSettings: Seq[Def.Setting[_]] = Seq(
